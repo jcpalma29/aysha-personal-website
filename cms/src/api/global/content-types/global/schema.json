@@ -1,0 +1,85 @@
+{
+  "kind": "singleType",
+  "collectionName": "globals",
+  "info": {
+    "singularName": "global",
+    "pluralName": "globals",
+    "displayName": "Global Settings"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "siteName": {
+      "type": "string",
+      "required": true
+    },
+    "siteTagline": {
+      "type": "string"
+    },
+    "siteDescription": {
+      "type": "text"
+    },
+    "defaultSeo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "skipLinkLabel": {
+      "type": "string"
+    },
+    "menuLabel": {
+      "type": "string"
+    },
+    "closeLabel": {
+      "type": "string"
+    },
+    "headerNavigation": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true
+    },
+    "headerCta": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "loaderPhrases": {
+      "type": "component",
+      "component": "shared.option",
+      "repeatable": true
+    },
+    "footerHeading": {
+      "type": "text"
+    },
+    "footerCta": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "footerNavigation": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true
+    },
+    "footerLocation": {
+      "type": "text"
+    },
+    "copyrightText": {
+      "type": "string"
+    },
+    "backToTopLabel": {
+      "type": "string"
+    },
+    "notFoundHeading": {
+      "type": "string"
+    },
+    "notFoundText": {
+      "type": "text"
+    },
+    "notFoundLinkLabel": {
+      "type": "string"
+    }
+  }
+}

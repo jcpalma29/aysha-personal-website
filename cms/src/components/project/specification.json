@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_project_specifications",
+  "info": {
+    "displayName": "Project specification",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

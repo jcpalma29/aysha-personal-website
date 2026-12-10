@@ -1,0 +1,106 @@
+{
+  "kind": "singleType",
+  "collectionName": "contact_settings",
+  "info": {
+    "singularName": "contact-setting",
+    "pluralName": "contact-settings",
+    "displayName": "Contact Settings"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "email": {
+      "type": "string",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "locationLabel": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "Asia/Dubai"
+    },
+    "timezoneLabel": {
+      "type": "string"
+    },
+    "addressLine1": {
+      "type": "string"
+    },
+    "addressLine2": {
+      "type": "string"
+    },
+    "socialLinks": {
+      "type": "component",
+      "component": "shared.social-link",
+      "repeatable": true
+    },
+    "panelTitle": {
+      "type": "text"
+    },
+    "panelDescription": {
+      "type": "text"
+    },
+    "panelBackground": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "firstNameLabel": {
+      "type": "string"
+    },
+    "lastNameLabel": {
+      "type": "string"
+    },
+    "emailLabel": {
+      "type": "string"
+    },
+    "roleLabel": {
+      "type": "string"
+    },
+    "rolePlaceholder": {
+      "type": "string"
+    },
+    "roles": {
+      "type": "component",
+      "component": "shared.option",
+      "repeatable": true
+    },
+    "messageLabel": {
+      "type": "string"
+    },
+    "submitLabel": {
+      "type": "string"
+    },
+    "submittingLabel": {
+      "type": "string"
+    },
+    "successMessage": {
+      "type": "string"
+    },
+    "errorMessage": {
+      "type": "string"
+    },
+    "validationMessage": {
+      "type": "string"
+    },
+    "mailLabel": {
+      "type": "string"
+    },
+    "socialsLabel": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "copiedLabel": {
+      "type": "string"
+    }
+  }
+}

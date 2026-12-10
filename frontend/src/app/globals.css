@@ -1,0 +1,461 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. Custom properties — AYSHA design system
+   ========================================================================== */
+
+/* Themed tokens: `inline` so utilities read the per-section [data-theme] variables directly. */
+@theme {
+  --color-*: initial;
+
+  /* Palette */
+  --color-midnight: #16151e;
+  --color-plaster: #f4f4ed;
+  --color-sand: #b5a77f;
+  --color-glow: #e5dfd5;
+  --color-dusk: #b7b1a1;
+  --color-ink: #020203;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-neutral-100: #f4f4ed;
+  --color-neutral-200: #e0e0d3;
+  --color-neutral-300: #d3d3ce;
+  --color-neutral-500: #6b6a72;
+  --color-neutral-700: #424247;
+  --color-neutral-800: #292738;
+  --color-neutral-900: #16151e;
+  --color-error: #c2381a;
+  --color-success: #0a7f40;
+  --color-warning: #9a6a12;
+
+  /* Semantic palette */
+  --color-primary: var(--color-midnight);
+  --color-secondary: var(--color-plaster);
+  --color-accent: var(--color-sand);
+
+  /* Typography */
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing (4px base: 1 = 4px, 2 = 8px, 3 = 12px, 4 = 16px, 6 = 24px, 8 = 32px, 12 = 48px, 16 = 64px, 24 = 96px) */
+  --spacing: 0.25rem;
+  --spacing-gutter: 3.33vw;
+  --spacing-gap: 1.25rem;
+  --spacing-nav: 3rem;
+  --spacing-section: clamp(4.25rem, 3.4375rem + 4.0625vw, 7.5rem);
+
+  /* Containers */
+  --container-site: 100rem;
+  --container-prose: 70ch;
+  --container-narrow: 50ch;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgb(22 21 30 / 0.06);
+  --shadow-md: 0 4px 12px rgb(22 21 30 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(22 21 30 / 0.12);
+  --shadow-xl: 0 24px 64px rgb(22 21 30 / 0.18);
+
+  /* Motion */
+  --ease-aysha: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-out-soft: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --duration-fast: 300ms;
+  --duration-base: 725ms;
+  --duration-slow: 1200ms;
+
+  /* Layering */
+  --z-loader: 1000;
+  --z-modal: 999;
+  --z-nav: 998;
+}
+
+@theme inline {
+  --color-surface: var(--theme-surface);
+  --color-fg: var(--theme-fg);
+  --color-muted: var(--theme-muted);
+  --color-line: var(--theme-line);
+  --color-grid: var(--theme-grid);
+  --color-hover: var(--theme-hover);
+  --color-field: var(--theme-field);
+}
+
+:root {
+  /* Fluid type scale: min @ 320px → max @ 1600px */
+  --text-display: clamp(2.75rem, 1.9375rem + 4.0625vw, 6rem);
+  --text-h1: clamp(2.125rem, 1.731rem + 1.969vw, 3.7rem);
+  --text-h2: clamp(1.75rem, 1.4625rem + 1.4375vw, 2.9rem);
+  --text-h3: clamp(1.4375rem, 1.241rem + 0.982vw, 2.223rem);
+  --text-h4: clamp(1.1875rem, 1.098rem + 0.446vw, 1.5446rem);
+  --text-h5: clamp(1.0938rem, 1.049rem + 0.223vw, 1.2723rem);
+  --text-h6: clamp(1rem, 0.982rem + 0.089vw, 1.0714rem);
+  --text-body-lg: clamp(1rem, 0.964rem + 0.179vw, 1.1429rem);
+  --text-body: clamp(0.8594rem, 0.837rem + 0.112vw, 0.9487rem);
+  --text-small: clamp(0.75rem, 0.732rem + 0.089vw, 0.8214rem);
+  --text-caption: clamp(0.7656rem, 0.743rem + 0.112vw, 0.8549rem);
+  --text-micro: 0.625rem;
+
+  --tracking-tightest: -0.06em;
+  --tracking-tighter: -0.045em;
+  --tracking-tight: -0.03em;
+
+  --leading-heading: 1.05;
+  --leading-snug: 1.2;
+  --leading-body: 1.35;
+  --leading-caption: 1.45;
+}
+
+[data-theme="light"],
+:root {
+  --theme-surface: var(--color-plaster);
+  --theme-fg: var(--color-midnight);
+  --theme-muted: var(--color-neutral-700);
+  --theme-line: var(--color-neutral-200);
+  --theme-grid: rgb(181 167 127 / 0.14);
+  --theme-hover: rgb(0 0 0 / 0.5);
+  --theme-field: rgb(224 224 211 / 0.5);
+}
+
+[data-theme="glow"] {
+  --theme-surface: var(--color-glow);
+  --theme-fg: var(--color-midnight);
+  --theme-muted: var(--color-neutral-800);
+  --theme-line: rgb(22 21 30 / 0.2);
+  --theme-grid: rgb(22 21 30 / 0.08);
+  --theme-hover: rgb(22 21 30 / 0.6);
+  --theme-field: rgb(244 244 237 / 0.35);
+  /* Darker status tones keep WCAG AA contrast on the glow surface. */
+  --color-error: #6e1a08;
+  --color-success: #053f20;
+}
+
+[data-theme="dark"] {
+  --theme-surface: var(--color-midnight);
+  --theme-fg: var(--color-plaster);
+  --theme-muted: var(--color-neutral-300);
+  --theme-line: var(--color-neutral-800);
+  --theme-grid: rgb(255 255 255 / 0.06);
+  --theme-hover: rgb(255 255 255 / 0.6);
+  --theme-field: rgb(255 255 255 / 0.06);
+}
+
+/* ==========================================================================
+   2. Resets & normalization
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  /* ==========================================================================
+     3. Base & typography
+     ========================================================================== */
+
+  body {
+    min-height: 100svh;
+    background-color: var(--theme-surface);
+    color: var(--theme-fg);
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    font-weight: 400;
+    letter-spacing: var(--tracking-tighter);
+    text-wrap: pretty;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body.is-locked {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sand);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-sand);
+    color: var(--color-midnight);
+  }
+
+  [data-theme="glow"] :focus-visible {
+    outline-color: var(--color-midnight);
+  }
+
+  [data-theme="glow"] ::selection {
+    background-color: var(--color-midnight);
+    color: var(--color-glow);
+  }
+
+  [data-theme] {
+    background-color: var(--theme-surface);
+    color: var(--theme-fg);
+  }
+
+  html:not([data-loader="pending"], [data-loader="revealing"]) [data-loader-root] {
+    display: none;
+  }
+
+  html.js [data-reveal="text"] {
+    visibility: hidden;
+  }
+}
+
+/* ==========================================================================
+   4. Layout
+   ========================================================================== */
+
+@utility container-site {
+  position: relative;
+  width: 100%;
+  max-width: min(calc(100% - var(--spacing-gutter) * 2), var(--container-site));
+  margin-inline: auto;
+}
+
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--spacing-gap);
+}
+
+@utility section-pad {
+  padding-block: var(--spacing-section);
+}
+
+/* ==========================================================================
+   5. Components (typographic primitives used by React components)
+   ========================================================================== */
+
+@utility type-display {
+  font-size: var(--text-display);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: var(--tracking-tightest);
+  text-transform: uppercase;
+}
+
+@utility type-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-heading);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+@utility type-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tightest);
+  text-transform: uppercase;
+}
+
+@utility type-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+@utility type-h4 {
+  font-size: var(--text-h4);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+@utility type-h5 {
+  font-size: var(--text-h5);
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@utility type-h6 {
+  font-size: var(--text-h6);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+@utility type-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@utility type-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-tighter);
+}
+
+@utility type-small {
+  font-size: var(--text-small);
+  line-height: 1.3;
+  letter-spacing: var(--tracking-tight);
+}
+
+@utility type-caption {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+@utility type-micro {
+  font-size: var(--text-micro);
+  line-height: var(--leading-caption);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+@utility type-nav {
+  font-size: var(--text-caption);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+@utility type-button {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* Pointer marker used before labels ("▸ Status") */
+@utility has-pointer {
+  position: relative;
+  padding-left: 1.2em;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 0.45em;
+    height: 0.45em;
+    background-color: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+}
+
+/* Header theming: transparent over the hero, solid once scrolled or when the menu is open.
+   Pages whose first section is dark opt in with data-nav-theme="dark". */
+[data-site-header][data-scrolled="false"][data-menu-open="false"] {
+  --theme-surface: transparent;
+}
+
+body:has(main [data-nav-theme="dark"]) [data-site-header][data-scrolled="false"][data-menu-open="false"] {
+  --theme-fg: var(--color-plaster);
+  --theme-muted: var(--color-neutral-300);
+  --theme-hover: rgb(255 255 255 / 0.6);
+}
+
+/* ==========================================================================
+   6. Utilities
+   ========================================================================== */
+
+@utility mask-reveal {
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   7. Responsive / media queries
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

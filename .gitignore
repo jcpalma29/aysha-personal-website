@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+.strapi/
+*.tsbuildinfo
+
+# Environment files: never commit credentials
+.env
+.env.*
+!.env.example
+
+# Local Strapi data (SQLite database, uploaded media)
+cms/.tmp/
+cms/public/uploads/*
+!cms/public/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+*.log

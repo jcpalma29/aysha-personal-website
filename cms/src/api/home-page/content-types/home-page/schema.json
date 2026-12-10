@@ -1,0 +1,48 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "component": "sections.hero",
+      "repeatable": false
+    },
+    "intro": {
+      "type": "component",
+      "component": "sections.image-text",
+      "repeatable": false
+    },
+    "projectsHeading": {
+      "type": "component",
+      "component": "shared.section-heading",
+      "repeatable": false
+    },
+    "projectsLink": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "projectsCounterLabel": {
+      "type": "string"
+    },
+    "approach": {
+      "type": "component",
+      "component": "sections.company-values",
+      "repeatable": false
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_image_gallerys",
+  "info": {
+    "displayName": "Image gallery",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "trio",
+        "full",
+        "grid"
+      ],
+      "default": "trio"
+    }
+  }
+}

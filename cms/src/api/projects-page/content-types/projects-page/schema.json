@@ -1,0 +1,72 @@
+{
+  "kind": "singleType",
+  "collectionName": "projects_pages",
+  "info": {
+    "singularName": "projects-page",
+    "pluralName": "projects-pages",
+    "displayName": "Projects Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heading": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "filterLabel": {
+      "type": "string"
+    },
+    "allFilterLabel": {
+      "type": "string"
+    },
+    "emptyMessage": {
+      "type": "string"
+    },
+    "statusLabel": {
+      "type": "string"
+    },
+    "locationLabel": {
+      "type": "string"
+    },
+    "categoryLabel": {
+      "type": "string"
+    },
+    "completionLabel": {
+      "type": "string"
+    },
+    "viewProjectLabel": {
+      "type": "string"
+    },
+    "overviewHeading": {
+      "type": "string"
+    },
+    "specificationsHeading": {
+      "type": "string"
+    },
+    "detailsHeading": {
+      "type": "string"
+    },
+    "relatedHeading": {
+      "type": "string"
+    },
+    "previousLabel": {
+      "type": "string"
+    },
+    "nextLabel": {
+      "type": "string"
+    },
+    "backLabel": {
+      "type": "string"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    }
+  }
+}
