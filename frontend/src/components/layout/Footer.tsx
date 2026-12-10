@@ -73,8 +73,8 @@ export function Footer({ global, contact }: FooterProps) {
               </div>
             </div>
 
-            <div className="flex flex-col">
-              <div className="relative z-[1] -mx-3 grid translate-y-4 grid-cols-6 md:flex md:justify-end">
+            <div className="flex flex-col gap-2 md:gap-0">
+              <div className="relative z-[1] -mx-3 grid grid-cols-6 md:translate-y-4 md:flex md:justify-end">
                 <PoweredBy className="col-start-6 flex justify-self-center md:translate-x-5" />
               </div>
               <Logo title={siteName} className="w-full" />
