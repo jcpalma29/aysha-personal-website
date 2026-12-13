@@ -5,8 +5,8 @@ interface QueryObject {
   [key: string]: QueryValue;
 }
 
-/** Generous enough for a Strapi Cloud project that is waking from sleep (Starter plan). */
-const REQUEST_TIMEOUT_MS = 30_000;
+/** Generous enough for a sleeping Render free instance to spin up and boot Strapi. */
+const REQUEST_TIMEOUT_MS = 60_000;
 
 export class StrapiError extends Error {
   constructor(

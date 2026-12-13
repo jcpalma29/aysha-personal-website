@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 import type { RemotePattern } from "next/dist/shared/lib/image-config";
 
-/** Media can be served by the Strapi server itself or by Strapi Cloud's media CDN. */
+/** Media can be served by Cloudinary, the Strapi server itself or Strapi Cloud's media CDN. */
 function strapiImagePatterns(): RemotePattern[] {
+  const cloudinaryCloud = process.env.CLOUDINARY_CLOUD_NAME;
   const patterns: RemotePattern[] = [
+    {
+      protocol: "https",
+      hostname: "res.cloudinary.com",
+      pathname: cloudinaryCloud ? `/${cloudinaryCloud}/**` : "/**",
+    },
     { protocol: "https", hostname: "**.strapiapp.com", pathname: "/**" },
     { protocol: "https", hostname: "**.media.strapiapp.com", pathname: "/**" },
   ];

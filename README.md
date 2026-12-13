@@ -69,7 +69,7 @@ There are no Impact, Privacy Policy or Terms pages, and no links to them.
   - adds the bearer token;
   - serialises Strapi query parameters;
   - turns relative media URLs into absolute ones;
-  - applies a 30-second timeout (enough for a sleeping Strapi Cloud project to wake);
+  - applies a 60-second timeout (enough for a sleeping Render free instance to wake);
   - raises typed errors.
 - `queries.ts` lists exactly which relations each request populates, because Strapi 5 populates nothing by default.
 - `types.ts` mirrors the content model, using Strapi 5's flattened response format.
